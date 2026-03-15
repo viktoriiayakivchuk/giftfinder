@@ -1,0 +1,170 @@
+:root {
+    --color-primary: #aa70cf;
+    --color-primary-dark: #864fb4;
+    --color-text: #555;
+    --color-dark: #222;
+    --color-border: #e0e0e0;
+    --color-bg-light: #f9f9f9;
+    --color-error: #e74c3c;
+    --font-main: 'Nunito', sans-serif;
+    --font-headings: 'Lora', serif;
+}
+
+.auth-container {
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+.auth-form {
+    padding: 2.5rem 3rem;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.auth-form h2 {
+    font-family: var(--font-headings);
+    font-size: 2rem;
+    color: var(--color-dark);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-main);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-dark);
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Важливо */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    color: var(--color-dark);
+    background-color: #fff;
+    border-color: var(--color-primary);
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(186, 139, 230, 0.3);
+}
+
+.form-group-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-check-input {
+    width: 1em;
+    height: 1em;
+    margin-top: 0.25em;
+    vertical-align: top;
+    border: 1px solid var(--color-border);
+    border-radius: 0.25em;
+    appearance: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.form-check-input:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input:focus {
+     box-shadow: 0 0 0 3px rgba(186, 139, 230, 0.3);
+     outline: none;
+     border-color: var(--color-primary);
+}
+
+.form-check-label {
+    color: var(--color-text);
+    font-family: var(--font-main);
+    margin-left: 0.5rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+.form-group-submit {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-link-auth {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--font-main);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn-link-auth:hover {
+    text-decoration: underline;
+}
+
+/* Стилі для помилок */
+.is-invalid {
+    border-color: var(--color-error) !important;
+}
+
+.invalid-feedback {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: var(--color-error);
+    font-family: var(--font-main);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

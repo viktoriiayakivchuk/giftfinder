@@ -1,0 +1,1333 @@
+/*
+ * =========================================
+ * ГОЛОВНИЙ ФАЙЛ СТИЛІВ ДЛЯ GIFTMATCH (style.css)
+ * ВЕРСІЯ: "Світлий, затишний, еко-стиль"
+ * =========================================
+ */
+
+/* 1. Глобальні налаштування (Змінні та Шрифти) */
+:root {
+    --font-body: 'Nunito', sans-serif;
+    --font-heading: 'Lora', serif;
+    
+    --color-bg: #FAF7F2;          /* Теплий, затишний білий (для тіла) */
+    --color-card: #FFFFFF;      /* Чистий білий (для карток/хедера) */
+    --color-bg-soft: #F1EFEA;     /* М'який бежевий (для футера) */
+    --color-border: #EAEAEA;      /* Світлий розділювач */
+    
+    --color-text: #333333;        /* М'який чорний (для тексту) */
+    --color-text-light: #777777;  /* Сірий (для описів) */
+    --color-dark: #222;           /* Майже чорний для заголовків */
+    
+    --color-primary: #4A5A49;     /* Приглушений "еко" зелений (для кнопок) */
+    --color-primary-hover: #3A4739;/* Темніший зелений (для hover) */
+    --color-primary-soft: #F0F5EF; /* Дуже світлий зелений */
+    
+    --color-accent: #e74c3c;      /* Червоний (для "вподобане") */
+    --color-success-bg: #e6f9f0;  /* Світло-зелений (для повідомлень) */
+    --color-success-text: #00864e; /* Темно-зелений (для повідомлень) */
+
+    --radius-main: 16px;
+    --radius-small: 8px;
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --shadow-main: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* 2. Базові стилі (Body, Links, Headings) */
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-dark);
+    font-weight: 600;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 3. Хедер (Header) та Навігація */
+header {
+    background-color: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.site-logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+.site-logo img {
+    height: 35px;
+    margin-right: 12px;
+}
+.site-logo span {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+}
+.menu li a {
+    padding: 0.75rem 1rem;
+    display: block;
+    color: var(--color-text-light);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--radius-small);
+    transition: all 0.3s ease;
+}
+.menu li a:hover {
+    background-color: var(--color-primary-soft);
+    color: var(--color-dark);
+}
+
+/* Випадаюче меню */
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    padding: 0.75rem;
+    margin-top: 0; /* ВИПРАВЛЕНО: Прибираємо зазор */
+    min-width: 180px;
+    list-style: none;
+    z-index: 1001;
+    border: 1px solid var(--color-border);
+}
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+.dropdown-menu li {
+    width: 100%;
+}
+.dropdown-menu li a {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+}
+
+/* 4. Кнопки автентифікації в хедері */
+.auth-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.auth-link {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 50px; /* Овальні кнопки */
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.auth-link-primary { /* "Еко" зелена кнопка (Реєстрація) */
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+.auth-link-primary:hover {
+    background-color: var(--color-primary-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+.auth-link-secondary { /* "Привидна" кнопка (Вхід, Вподобане) */
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+.auth-link-secondary:hover {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 5. Основний контент (Main) та Футер (Footer) */
+.container-main {
+    max-width: 1400px;
+    margin: 2.5rem auto;
+    padding: 0 2.5rem;
+    flex-grow: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+footer {
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 4rem;
+    background-color: var(--color-bg-soft);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+footer p {
+    margin: 0.5rem 0;
+}
+footer a {
+    color: var(--color-text-light);
+    text-decoration: underline;
+    font-weight: 600;
+}
+footer a:hover {
+    color: var(--color-primary);
+}
+
+/* 6. Анімації та загальні класи */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 7. Загальні стилі кнопок */
+.btn-primary {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 8. Загальні стилі форм */
+.form-layout {
+    width: 100%;
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: #F9F9F9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-card);
+    box-shadow: 0 0 0 3px rgba(74, 90, 73, 0.2);
+}
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 9. Повідомлення (Success/Error) */
+.form-success-message {
+    padding: 1rem 1.5rem;
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+    border: 1px solid #b6e9d2;
+    border-radius: var(--radius-small);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* 10. Головна сторінка (Homepage) */
+.hero-section {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    margin-bottom: 2.5rem;
+    animation: fadeIn 0.5s ease-out;
+}
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 0 0 1rem 0;
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.7;
+}
+.hero-cta {
+    /* Використовує .btn-primary, але більший */
+    font-size: 1.1rem;
+    padding: 0.9rem 2.5rem;
+}
+.reviews-section {
+    max-width: 800px;
+    margin: 4rem auto 2rem auto;
+}
+.reviews-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    text-align: center;
+    color: var(--color-dark);
+    margin-bottom: 2rem;
+}
+.review-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-main);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+.review-card-header {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+.review-card-body {
+    font-style: italic;
+    color: var(--color-text);
+    font-size: 1rem;
+}
+.review-form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+}
+
+/* 11. Каталог (Pinterest Grid) */
+.catalog-header {
+    text-align: center;
+    margin: 1rem auto 2.5rem auto;
+    max-width: 600px;
+}
+.catalog-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+.catalog-header p {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
+}
+
+.product-grid {
+    display: grid;
+    /* Чітко 4 колонки */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+.product-card {
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-main);
+}
+
+.product-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Квадратні зображення */
+    overflow: hidden;
+}
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.product-card:hover .product-card-image img {
+    transform: scale(1.05);
+}
+
+.product-card-details {
+    padding: 1rem 1.25rem 1.25rem 1.25rem;
+    text-align: left;
+}
+.product-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.product-card-price {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary); /* "Еко" зелений */
+}
+
+/* 12. Кнопка "Вподобане" на картці */
+.product-card .favorite-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.product-card .favorite-btn svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-dark);
+    fill: none;
+    stroke: var(--color-dark);
+    transition: all 0.3s ease;
+}
+.product-card .favorite-btn:hover {
+    background-color: #fff;
+    border-color: var(--color-primary);
+}
+.product-card .favorite-btn.favorited {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.product-card .favorite-btn.favorited svg {
+    fill: #fff;
+    stroke: #fff;
+    color: #fff;
+}
+
+/* 13. Сторінка "Деталі Продукту" */
+.product-page-wrapper {
+    margin-top: 1.5rem;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius-main);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+.btn-back:hover {
+    background-color: var(--color-bg-soft);
+    box-shadow: var(--shadow-soft);
+}
+.btn-back svg {
+    margin-top: -2px;
+}
+
+.product-page-container {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+    background: var(--color-card);
+    padding: 2.5rem;
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+}
+.product-page-image img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: var(--radius-main);
+    border: 1px solid var(--color-border);
+}
+.product-page-details {
+    display: flex;
+    flex-direction: column;
+}
+.product-page-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+}
+.product-page-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary); /* "Еко" зелений */
+    margin: 0 0 1.5rem 0;
+}
+.product-page-description h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+.product-page-description p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+}
+.product-page-details .favorite-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    background-color: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 2rem;
+    align-self: flex-start;
+}
+.product-page-details .favorite-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-text-light);
+    fill: none;
+    transition: all 0.3s ease;
+}
+.product-page-details .favorite-btn:hover {
+    background-color: var(--color-bg-soft);
+    border-color: var(--color-primary);
+}
+.product-page-details .favorite-btn:hover svg {
+    stroke: var(--color-primary);
+}
+.product-page-details .favorite-btn.favorited {
+    background-color: var(--color-primary-soft);
+    border-color: var(--color-primary);
+}
+.product-page-details .favorite-btn.favorited svg {
+    fill: var(--color-primary);
+    stroke: var(--color-primary);
+}
+
+/* 14. Сторінка "Про Нас" (About Us) */
+.about-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem 3rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    animation: fadeIn 0.5s ease-out;
+}
+.about-title {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    text-align: center;
+    color: var(--color-dark);
+    margin-bottom: 2.5rem;
+}
+.about-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+.about-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+.about-section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--color-primary); /* "Еко" зелений */
+    margin-bottom: 1.5rem;
+}
+.about-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-light);
+}
+.about-section.team h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.team-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+.team-member {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-soft);
+    border-radius: var(--radius-small);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+}
+.team-member img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 1.5rem;
+    object-fit: cover;
+}
+.team-member p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+.team-member p strong {
+    font-size: 1.1rem;
+    color: var(--color-dark);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.about-section.testimonials p {
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-dark);
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 2rem;
+}
+.about-section.contact {
+    text-align: center;
+}
+.btn-contact {
+    /* Використовує .btn-primary */
+    display: inline-block;
+}
+
+/* 15. Сторінка "Контакти" (Contact) */
+.contact-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem 3rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    animation: fadeIn 0.5s ease-out;
+}
+.contact-container h2 {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    text-align: center;
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+}
+.contact-description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+/* 16. Сторінка "Вподобане" (Profile) */
+.no-products-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    margin: 2rem auto;
+    max-width: 600px;
+}
+.no-products-message p {
+    font-size: 1.25rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* 17. Адмін-панель (Загальне) */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.admin-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--color-dark);
+    margin: 0;
+}
+
+/* 18. Адмін-панель (Таблиці) */
+.admin-table-container {
+    width: 100%;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+    overflow-x: auto;
+    padding: 1.5rem;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+}
+.admin-table th,
+.admin-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+.admin-table th {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-dark);
+    font-weight: 600;
+}
+.admin-table td {
+    color: var(--color-text);
+    font-size: 1rem;
+    vertical-align: middle;
+}
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+.admin-table tr:hover {
+    background-color: var(--color-bg-soft);
+}
+.admin-table .text-center {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    padding: 2rem;
+}
+
+.btn-delete {
+    padding: 0.5rem 1rem;
+    background-color: var(--color-accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-delete:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* 19. Адмін-панель (Дашборд) */
+.admin-dashboard-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+.admin-dashboard-intro {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.admin-dashboard-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+.admin-card-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-card);
+    padding: 2rem;
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-soft);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.admin-card-link:hover {
+    box-shadow: var(--shadow-main);
+    transform: translateY(-5px);
+}
+.admin-card-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-dark);
+    margin: 0 0 0.5rem 0;
+}
+.admin-card-content p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0;
+}
+.admin-card-arrow {
+    font-size: 2rem;
+    font-weight: 200;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+}
+.admin-card-link:hover .admin-card-arrow {
+    transform: translateX(5px);
+}
+
+
+/* 20. Адаптивність (Media Queries) */
+@media (max-width: 1200px) {
+    .product-grid {
+        /* 3 колонки для планшетів */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .container-main {
+        padding: 0 1.5rem;
+    }
+    header {
+        padding: 1rem 1.5rem;
+    }
+    .product-page-container {
+        /* 1 колонка на планшетах */
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .team-grid-container {
+        /* 1 колонка на планшетах */
+        grid-template-columns: 1fr;
+    }
+    .admin-dashboard-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        /* 2 колонки для мобільних */
+        grid-template-columns: repeat(2, 1fr);
+    }
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .navbar-container {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    .menu {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+    .menu li {
+        width: 100%;
+        text-align: center;
+    }
+    .dropdown-menu {
+        position: static;
+        display: none; /* JS needed to toggle */
+        box-shadow: none;
+        border: none;
+        background-color: var(--color-bg-soft);
+    }
+    .dropdown:hover .dropdown-menu {
+        display: none; /* Disable hover on mobile */
+    }
+    .auth-links {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .about-container, .contact-container {
+        padding: 1.5rem;
+    }
+    .team-grid-container {
+        grid-template-columns: 1fr;
+    }
+    .team-member {
+        flex-direction: column;
+        text-align: center;
+    }
+    .team-member img {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        /* 1 колонка */
+        grid-template-columns: 1fr;
+    }
+    .admin-card-link {
+        padding: 1.5rem;
+    }
+}
+
+/* 20. Стилі для "Старої" Головної сторінки */
+
+/* Стилізація секції "Герой" */
+.hero {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin: 1rem 0;
+}
+
+/* Використовуємо .btn-primary для .cta-button */
+.cta-button {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 1rem;
+}
+.cta-button:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Обгортка для секції відгуків */
+.reviews-section-wrapper {
+    max-width: 800px;
+    margin: 4rem auto 2rem auto;
+}
+
+/* Кнопка "Додати відгук" */
+.review-button {
+    /* Використовуємо .btn-primary */
+    display: block;
+    margin: 0 auto 2.5rem auto;
+    width: 250px;
+    
+    padding: 0.9rem 2.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.review-button:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Форма відгуку (яка ховається/показується) */
+#review-form {
+    /* Використовуємо .review-form-container */
+    padding: 2.5rem;
+    background-color: var(--color-card);
+    border-radius: var(--radius-main);
+    box-shadow: var(--shadow-main);
+}
+/* Використовуємо .form-group та .btn-submit */
+#review-form .form-group {
+    margin-bottom: 1.5rem;
+}
+#review-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+#review-form input[type="text"],
+#review-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: #F9F9F9;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Важливо! */
+}
+#review-form input[type="text"]:focus,
+#review-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-card);
+    box-shadow: 0 0 0 3px rgba(74, 90, 73, 0.2);
+}
+#review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+#review-form .btn-submit {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+#review-form .btn-submit:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+
+/* Список відгуків */
+#reviews {
+    margin-top: 3rem;
+}
+/* Стилі для .review-item зі старого коду */
+.review-item {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-main);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-soft);
+}
+.review-header {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+.review-content {
+    font-style: italic;
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+/* 21. Адмін-панель (Продукти) */
+
+/* Стилі для форми створення/редагування */
+.alert-danger {
+    padding: 1rem 1.5rem;
+    background-color: #fbeae9; /* Світло-червоний */
+    color: #c0392b; /* Темно-червоний */
+    border: 1px solid #f6c8c4;
+    border-radius: var(--radius-small);
+    margin-bottom: 1.5rem;
+}
+.alert-danger ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.form-control-file {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: #F9F9F9;
+}
+.form-control-file:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: var(--color-card);
+    box-shadow: 0 0 0 3px rgba(74, 90, 73, 0.2);
+}
+
+/* Стилі для вибору тегів (чекбокси) */
+.tag-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: #F9F9F9;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+}
+.tag-checkbox-item {
+    display: flex;
+    align-items: center;
+}
+.tag-checkbox-item input[type="checkbox"] {
+    display: none; /* Ховаємо стандартний чекбокс */
+}
+.tag-checkbox-item label {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.tag-checkbox-item input[type="checkbox"]:checked + label {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary-hover);
+    border-color: var(--color-primary);
+}
+.tag-checkbox-item label:hover {
+    border-color: var(--color-primary);
+}
+
+
+/* Стилі для таблиці (список продуктів) */
+.admin-table-img {
+    width: 60px; /* <--- Зменшуємо фото */
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--color-border);
+}
+
+.tag-pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.tag-pill {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary-hover);
+    background-color: var(--color-primary-soft);
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background-color: #3498db; /* Синій */
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-edit:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+.btn-edit svg,
+.btn-delete svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 21. Сторінка Опитування (Survey Wizard) */
+
+.survey-step {
+    display: none; /* Ховаємо всі кроки */
+    animation: fadeIn 0.5s ease-out;
+}
+.survey-step.active {
+    display: block; /* Показуємо активний */
+}
+.survey-step-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--color-dark);
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.survey-options {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+/* Класи для сітки опцій */
+.survey-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.survey-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.survey-option-card {
+    display: block;
+    position: relative;
+}
+.survey-option-card input[type="radio"] {
+    display: none; /* Ховаємо радіо-кнопку */
+}
+.survey-card-content {
+    padding: 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-card);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.survey-card-content span {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+.survey-option-card input[type="radio"]:checked + .survey-card-content {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    box-shadow: 0 0 0 3px rgba(74, 90, 73, 0.2);
+}
+.survey-option-card:hover .survey-card-content {
+    border-color: var(--color-primary);
+}
+
+.survey-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Адаптивність для опитування */
+@media (max-width: 768px) {
+    .survey-grid-3, .survey-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 576px) {
+    .survey-grid-3, .survey-grid-4 {
+        grid-template-columns: 1fr;
+    }
+}
